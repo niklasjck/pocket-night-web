@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Night – Pokerchips fürs Handy</title>
+<meta name="description" content="Pocket Night – digitale Pokerchips für deinen Spieleabend mit Freunden. Kein Echtgeld.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="start">
+<main>
+<img class="icon" src="icon.png" alt="" width="128" height="128">
+<h1>Pocket Night</h1>
+<p class="unter">Jetzt wird gezockt</p>
+
+<p class="lead">Die Chips für euren Pokerabend – auf jedem Handy am Tisch.
+Einer eröffnet den Tisch, die anderen treten mit einem 4-stelligen Code bei. Setzen, callen und den Pot
+einsammeln geht per Wischen.</p>
+
+<a class="knopf" id="download" href="#">App herunterladen (Android)</a>
+<p class="klein">Bald auch im Google Play Store.</p>
+
+<h2>Was die App kann</h2>
+<ul>
+  <li>Digitale Chips mit Blinds, Raise-Regeln, Side Pots und Split Pot</li>
+  <li>Mit echten Karten spielen – oder die App teilt digitale Karten aus</li>
+  <li>Texas Hold'em, Omaha, Short Deck, 5 Card Draw, 7 Card Stud und Lowball 2-7</li>
+  <li>Kein Konto, keine E-Mail, keine Werbung</li>
+  <li>10 Sprachen</li>
+</ul>
+
+<p class="hinweis"><strong>Kein Echtgeld.</strong> Pocket Night ist ein Chip-Zähler für private Spieleabende.
+Es gibt nichts zu gewinnen oder zu kaufen.</p>
+
+<h2>Installation</h2>
+<ol>
+  <li>Auf „App herunterladen“ tippen und die Datei <em>.apk</em> laden.</li>
+  <li>Die Datei öffnen. Android fragt, ob dein Browser Apps installieren darf – einmal erlauben.</li>
+  <li>Fertig. Erscheint eine Warnung von Play Protect: „Trotzdem installieren“ wählen.</li>
+</ol>
+
+<script>
+  // Download-Link aus der Adresse ableiten: NUTZER.github.io/REPO/ -> github.com/NUTZER/REPO/releases/latest
+  (function () {
+    var nutzer = location.hostname.split(".")[0];
+    var repo = location.pathname.split("/")[1];
+    if (location.hostname.endsWith("github.io") && repo) {
+      document.getElementById("download").href = "https://github.com/" + nutzer + "/" + repo + "/releases/latest";
+    }
+  })();
+</script>
+</main>
+<footer>
+  <a href="./">Start</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
+</footer>
+</body>
+</html>
