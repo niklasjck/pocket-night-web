@@ -16,7 +16,7 @@ Pocket Night ersetzt die Pokerchips bei privaten Spielrunden. Jeder Spieler hat 
 - Verschiedene Designs für Chips, Tische und Kartenrückseiten
 - 10 Sprachen
 
-**Kein Echtgeld, keine Einsätze, keine Gewinne.** Kein Konto nötig, keine Werbung, kein Tracking.
+**Kein Echtgeld, keine Einsätze, keine Gewinne.** Kein Konto nötig.
 
 ## Inhalt dieses Repositorys
 
