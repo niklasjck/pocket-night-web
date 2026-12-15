@@ -1,21 +1,118 @@
-:root { --gruen: #0b3d2e; --gruen-d: #072a20; --gold: #d4af37; --creme: #f3ead6; --rot: #b3001b; }
+:root { --gold: #d4af37; --creme: #f3ead6; --rot: #b3001b; --tinte: #17120e; --papier: #fdfaf2;
+  --kopf: 64px; --rand: 0px; --ecke: 30px; --serif: Georgia, "Noto Serif", "Times New Roman", serif; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--gruen); color: var(--creme);
+html { background: #0e4d38 url(bilder/filz.jpg); scroll-behavior: smooth; scroll-padding-top: calc(var(--kopf) + 28px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; position: relative; min-height: 100vh; display: flex; flex-direction: column; color: var(--tinte);
   font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 40px 22px 24px; }
-h1 { color: var(--gold); font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
-h2 { color: var(--gold); font-size: 19px; margin: 34px 0 8px; }
+
+/* ---------- Tisch von oben ---------- */
+.tisch { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: url(bilder/filz.jpg); }
+.tisch.tief { position: fixed; bottom: auto; will-change: transform; }
+.linie { position: absolute; inset: 104px calc(var(--rand) + 3vw) 60px; border: 3px solid rgba(212,175,55,.5); border-radius: 46vw; }
+.gruppe { position: absolute; left: var(--rand); right: var(--rand); height: 900px; }
+.aufdruck { position: absolute; left: 50%; top: 330px; translate: -50% 0; width: 300px; height: 300px; padding: 62px; border-radius: 50%;
+  border: 3px solid rgba(212,175,55,.42); outline: 1px solid rgba(212,175,55,.42); outline-offset: -14px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.aufdruck svg { width: 100%; height: 100%; fill: rgba(212,175,55,.42); }
+.chip { position: absolute; width: 62px; height: 62px; border-radius: 50%; filter: drop-shadow(2px 5px 3px rgba(0,0,0,.5)); }
+.verdeckt { position: absolute; width: 92px; height: 130px; border-radius: 8px; border: 6px solid var(--papier);
+  background: repeating-linear-gradient(45deg, #b3001b 0 5px, #8f0016 5px 10px); box-shadow: 2px 5px 8px rgba(0,0,0,.5); }
+
+/* ---------- Holzrand ---------- */
+.holz { background: url(bilder/holz.jpg); color: var(--creme); }
+header { position: sticky; top: 0; z-index: 5; height: var(--kopf); padding: 0 calc(var(--rand) + 18px); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+/* Wölbung des Randes, Messingleiste und Schatten auf dem Filz */
+header::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(rgba(255,214,170,.2), rgba(255,214,170,.05) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5)); box-shadow: 0 10px 22px rgba(0,0,0,.5); }
+header::after { content: ""; position: absolute; left: calc(var(--rand) + var(--ecke)); right: calc(var(--rand) + var(--ecke)); bottom: -2px; height: 2px; background: var(--gold); }
+.holz a { color: var(--creme); text-decoration: none; text-shadow: 0 1px 2px #000; }
+.holz a:hover { color: var(--gold); }
+.marke { display: flex; align-items: center; gap: 10px; font: 700 20px/1 var(--serif); white-space: nowrap; }
+.holz .marke { color: var(--gold); }
+.marke svg { width: 32px; height: 32px; color: var(--rot); border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,.6); }
+header nav { display: flex; gap: 16px; font-size: 15px; }
+header nav a { padding: 10px 0; }
+/* Runde Innenecken des Tisches links und rechts unter der Kopfzeile */
+.seitenrand { position: fixed; top: var(--kopf); bottom: 0; z-index: 4; width: var(--rand); pointer-events: none; background: url(bilder/holz-hoch.jpg); }
+.links { left: 0; } .rechts { right: 0; }
+.seitenrand::before { content: ""; position: absolute; top: -1px; width: var(--ecke); height: var(--ecke);
+  --r: calc(var(--ecke) - 2px); -webkit-mask: radial-gradient(circle at var(--m), transparent var(--r), #000 calc(var(--r) + .5px)); mask: radial-gradient(circle at var(--m), transparent var(--r), #000 calc(var(--r) + .5px));
+  background: radial-gradient(circle at var(--m), var(--gold) calc(var(--ecke) + .5px), transparent calc(var(--ecke) + 1px)), linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url(bilder/holz.jpg); }
+.links::before { left: 100%; --m: 100% 100%; } .rechts::before { right: 100%; --m: 0 100%; }
+footer { position: relative; z-index: 5; margin-top: auto; padding: 26px calc(var(--rand) + 18px) 34px; border-top: 2px solid var(--gold); box-shadow: 0 -10px 22px rgba(0,0,0,.45); }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; font-size: 15px; }
+footer nav a { padding: 8px 0; }
+
+/* ---------- Spielkarten ---------- */
+main { width: 100%; max-width: 1060px; margin: 0 auto; padding: 34px 20px 110px; overflow-x: clip; }
+.karte { position: relative; width: 100%; max-width: 450px; margin: 0 auto 120px; padding: 74px 34px; border-radius: 20px;
+  background: linear-gradient(150deg, #fffefa, var(--papier) 45%, #f1eada); box-shadow: 0 1px 0 #fff inset, 0 2px 3px rgba(0,0,0,.35), 0 22px 38px rgba(0,0,0,.45); }
+.karte:last-child { margin-bottom: 0; }
+.ecke { position: absolute; left: 14px; top: 14px; width: 34px; text-align: center; font: 700 30px/1 var(--serif); letter-spacing: -1px; }
+.ecke.unten { left: auto; top: auto; right: 14px; bottom: 14px; rotate: 180deg; }
+.pip { display: block; width: 22px; height: 22px; margin: 4px auto 0; fill: currentColor; }
+.rot .ecke { color: var(--rot); }
+.bild::before { content: ""; position: absolute; inset: 14px 54px; border: 2px solid #b9922b; border-radius: 4px; pointer-events: none; }
+.bild { padding: 44px 74px; }
+h1, h2 { font-family: var(--serif); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 36px; margin: 0 0 6px; }
+h2 { font-size: 25px; margin: 0 0 14px; }
 p, li { margin: 0 0 12px; }
-a { color: var(--gold); }
-ul, ol { padding-left: 22px; }
-.start main { text-align: center; }
-.start ul, .start ol, .start .hinweis { text-align: left; }
-.icon { width: 128px; height: 128px; border-radius: 28px; display: block; margin: 8px auto 18px; }
-.unter { color: var(--gold); letter-spacing: 1px; margin-top: -4px; }
-.lead { font-size: 18px; margin: 22px 0 26px; }
-.knopf { display: inline-block; background: var(--rot); color: #fff; text-decoration: none; font-weight: 800;
-  padding: 15px 28px; border-radius: 14px; border: 2px solid #fff3b0; }
-.knopf:active { transform: translateY(1px); }
-.klein { font-size: 14px; opacity: .75; }
-.hinweis { background: var(--gruen-d); border-left: 3px solid var(--gold); padding: 12px 14px; border-radius: 6px; margin-top: 28px; }
-footer { text-align: center; font-size: 14px; padding: 24px 0 40px; opacity: .8; }
+.text > :last-child { margin-bottom: 0; }
+ul, ol { margin: 0; padding-left: 20px; }
+li::marker { color: var(--rot); font-weight: 700; }
+.karte a { color: #98001a; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.klein { font-size: 15px; color: #5b5148; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+
+/* ---------- Startseite ---------- */
+.auftakt { margin-bottom: 120px; }
+.held { margin-bottom: 0; padding-top: 34px; text-align: center; }
+.ass { display: block; width: 84px; height: 84px; margin: 0 auto 12px; }
+.klein-ass { width: 64px; height: 64px; margin: 0 0 18px -4px; }
+.unter { color: var(--rot); font: italic 19px/1.3 var(--serif); margin-bottom: 16px; }
+
+/* Download-Knopf: ein Chip, der auf dem Tisch liegt */
+.chipknopf { position: relative; z-index: 1; display: grid; place-items: center; width: 196px; height: 196px; margin: -44px auto 0; border-radius: 50%; color: var(--rot); text-decoration: none;
+  box-shadow: 0 7px 0 #5e000e, 0 9px 3px rgba(0,0,0,.4), 0 20px 26px rgba(0,0,0,.55); transition: translate .18s ease-out, box-shadow .18s ease-out; -webkit-tap-highlight-color: transparent; }
+.chipknopf > * { grid-area: 1 / 1; }
+.chipknopf svg { width: 100%; height: 100%; }
+.chipknopf span { z-index: 1; width: 122px; height: 122px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--creme); box-shadow: inset 0 0 0 2px var(--creme), inset 0 0 0 3.5px var(--rot); color: var(--tinte); font: 700 13.5px/1.25 var(--serif); }
+.chipknopf b { font-size: 25px; line-height: 1; }
+.chipknopf small { font: 600 12px/1 system-ui, sans-serif; color: var(--rot); margin-top: 6px; }
+.chipknopf:focus-visible { border-radius: 50%; outline-width: 4px; }
+@media (hover: hover) { .chipknopf:hover { translate: 0 -5px; box-shadow: 0 7px 0 #5e000e, 0 14px 6px rgba(0,0,0,.3), 0 32px 34px rgba(0,0,0,.5); } }
+.chipknopf:active { translate: 0 5px; box-shadow: 0 2px 0 #5e000e, 0 3px 3px rgba(0,0,0,.5), 0 8px 12px rgba(0,0,0,.5); }
+
+/* ---------- Rechtliche Seiten: eine lange Karte ---------- */
+.recht .karte { max-width: 760px; }
+.recht h1 { font-size: clamp(19px, 6.4vw, 32px); }
+.recht h2 { font-size: 20px; margin: 32px 0 8px; }
+
+@media (max-width: 420px) {
+  .marke { font-size: 18px; gap: 8px; } .marke svg { width: 28px; height: 28px; }
+  header { padding: 0 14px; } header nav { gap: 12px; font-size: 14px; }
+  .karte { padding: 88px 26px; } .held { padding-top: 30px; }
+  .bild { padding: 42px 62px; } .bild::before { inset: 14px 46px; }
+  .ecke { left: 8px; } .ecke.unten { right: 8px; }
+  .bild ul { padding-left: 16px; }
+}
+@media (max-width: 359px) { header nav a:first-child { display: none; } }
+@media (min-width: 900px) {
+  :root { --kopf: 76px; --rand: 34px; --ecke: 64px; }
+  .marke { font-size: 24px; } .marke svg { width: 40px; height: 40px; }
+  header nav { gap: 30px; font-size: 16px; }
+  main { padding-top: 60px; }
+  .chip { width: 84px; height: 84px; } .verdeckt { width: 128px; height: 180px; }
+  .aufdruck { width: 420px; height: 420px; padding: 88px; gap: 26px; }
+  .linie { inset: 130px calc(var(--rand) + 3vw) 70px; border-radius: 30vw; }
+  .start .karte { min-height: 610px; display: flex; flex-direction: column; justify-content: center; margin: -190px 0 0 auto; rotate: 1.4deg; }
+  .start .karte:nth-child(odd) { margin-left: 0; rotate: -1.2deg; }
+  .auftakt { display: flex; align-items: center; gap: 120px; margin-bottom: 0; }
+  .start .auftakt .held { margin: 0; rotate: -1.5deg; }
+  .chipknopf { width: 260px; height: 260px; margin: -120px 0 0; }
+  .chipknopf span { width: 162px; height: 162px; font-size: 19px; } .chipknopf b { font-size: 34px; } .chipknopf small { font-size: 14px; }
+  .recht .karte { padding: 84px 80px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chipknopf { transition: none; } }
